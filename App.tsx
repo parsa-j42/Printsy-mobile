@@ -1,28 +1,24 @@
 import "./global.css";
 
+import { useFonts } from "expo-font";
 import { StatusBar } from "expo-status-bar";
+import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { Text, View } from "react-native";
 
-// Temporary entry to verify the styling and motion pipeline. The real navigation tree
-// (React Navigation tabs + stacks) lands during the design-system and screen tasks.
+import { DesignScreen } from "@/screens/DesignScreen";
+import { appFonts } from "@/theme/fonts";
+
+// Temporary root that loads brand fonts and shows the design system. The real navigation
+// tree replaces DesignScreen during the screen-building tasks.
 export default function App() {
+  const [fontsLoaded] = useFonts(appFonts);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <StatusBar style="dark" />
-        <View className="flex-1 items-center justify-center gap-3 bg-background px-6">
-          <View className="rounded-pill bg-primary-wash px-4 py-1.5">
-            <Text className="text-small font-sans-semibold text-brand-coralPressed">
-              Coming together
-            </Text>
-          </View>
-          <Text className="text-display font-display-bold text-foreground">Printsy</Text>
-          <Text className="text-center text-body text-muted-foreground">
-            Find someone nearby to 3D print almost anything.
-          </Text>
-        </View>
+        {fontsLoaded ? <DesignScreen /> : <View className="flex-1 bg-background" />}
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
