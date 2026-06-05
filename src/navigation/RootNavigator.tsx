@@ -9,7 +9,6 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { TabBar } from "@/components/printsy/tab-bar";
-import { ComingSoon } from "@/screens/ComingSoon";
 import { CreateScreen } from "@/screens/CreateScreen";
 import { CustomizeScreen } from "@/screens/CustomizeScreen";
 import { DiscussionsScreen } from "@/screens/DiscussionsScreen";
@@ -17,6 +16,9 @@ import { ExploreScreen } from "@/screens/ExploreScreen";
 import { FindPrinterScreen } from "@/screens/FindPrinterScreen";
 import { HandoffScreen } from "@/screens/HandoffScreen";
 import { ModelDetailScreen } from "@/screens/ModelDetailScreen";
+import { OrderDetailScreen } from "@/screens/OrderDetailScreen";
+import { OrdersScreen } from "@/screens/OrdersScreen";
+import { ProfileScreen } from "@/screens/ProfileScreen";
 import { UploadScreen } from "@/screens/UploadScreen";
 import { palette } from "@/shared/theme/tokens";
 import type { RootStackParamList, TabsParamList } from "./types";
@@ -45,8 +47,8 @@ function Tabs() {
     >
       <Tab.Screen name="Explore" component={ExploreScreen} />
       <Tab.Screen name="Create" component={CreateScreen} />
-      <Tab.Screen name="Orders" component={ComingSoon} />
-      <Tab.Screen name="ProfileTab" component={ComingSoon} />
+      <Tab.Screen name="Orders" component={OrdersScreen} />
+      <Tab.Screen name="ProfileTab" component={ProfileScreen} />
     </Tab.Navigator>
   );
 }
@@ -81,9 +83,9 @@ export function RootNavigator() {
         <Stack.Screen name="Handoff" component={HandoffScreen} />
         <Stack.Screen name="Customize" component={CustomizeScreen} />
         <Stack.Screen name="Discussions" component={DiscussionsScreen} />
-        <Stack.Screen name="OrderDetail" component={ComingSoon} />
+        <Stack.Screen name="OrderDetail" component={OrderDetailScreen} />
         <Stack.Screen name="Upload" component={UploadScreen} />
-        <Stack.Screen name="Profile" component={ComingSoon} />
+        <Stack.Screen name="Profile" component={ProfileScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
