@@ -6,11 +6,9 @@ import { View } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import { DesignScreen } from "@/screens/DesignScreen";
+import { RootNavigator } from "@/navigation/RootNavigator";
 import { appFonts } from "@/theme/fonts";
 
-// Temporary root that loads brand fonts and shows the design system. The real navigation
-// tree replaces DesignScreen during the screen-building tasks.
 export default function App() {
   const [fontsLoaded] = useFonts(appFonts);
 
@@ -18,7 +16,7 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
         <StatusBar style="dark" />
-        {fontsLoaded ? <DesignScreen /> : <View className="flex-1 bg-background" />}
+        {fontsLoaded ? <RootNavigator /> : <View className="flex-1 bg-background" />}
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
