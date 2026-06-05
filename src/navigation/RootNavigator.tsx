@@ -10,6 +10,8 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { TabBar } from "@/components/printsy/tab-bar";
 import { ComingSoon } from "@/screens/ComingSoon";
+import { CreateScreen } from "@/screens/CreateScreen";
+import { CustomizeScreen } from "@/screens/CustomizeScreen";
 import { ExploreScreen } from "@/screens/ExploreScreen";
 import { FindPrinterScreen } from "@/screens/FindPrinterScreen";
 import { HandoffScreen } from "@/screens/HandoffScreen";
@@ -41,7 +43,7 @@ function Tabs() {
       tabBar={(props) => <TabBar {...props} />}
     >
       <Tab.Screen name="Explore" component={ExploreScreen} />
-      <Tab.Screen name="Create" component={ComingSoon} />
+      <Tab.Screen name="Create" component={CreateScreen} />
       <Tab.Screen name="Orders" component={ComingSoon} />
       <Tab.Screen name="ProfileTab" component={ComingSoon} />
     </Tab.Navigator>
@@ -76,7 +78,7 @@ export function RootNavigator() {
         <Stack.Screen name="ModelDetail" component={ModelDetailScreen} />
         <Stack.Screen name="FindPrinter" component={FindPrinterScreen} />
         <Stack.Screen name="Handoff" component={HandoffScreen} />
-        <Stack.Screen name="Customize" component={ComingSoon} />
+        <Stack.Screen name="Customize" component={CustomizeScreen} />
         <Stack.Screen name="Discussions" component={ComingSoon} />
         <Stack.Screen name="OrderDetail" component={ComingSoon} />
         <Stack.Screen name="Upload" component={UploadScreen} />
