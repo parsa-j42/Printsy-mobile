@@ -12,6 +12,7 @@ import { TabBar } from "@/components/printsy/tab-bar";
 import { ComingSoon } from "@/screens/ComingSoon";
 import { CreateScreen } from "@/screens/CreateScreen";
 import { CustomizeScreen } from "@/screens/CustomizeScreen";
+import { DiscussionsScreen } from "@/screens/DiscussionsScreen";
 import { ExploreScreen } from "@/screens/ExploreScreen";
 import { FindPrinterScreen } from "@/screens/FindPrinterScreen";
 import { HandoffScreen } from "@/screens/HandoffScreen";
@@ -79,7 +80,7 @@ export function RootNavigator() {
         <Stack.Screen name="FindPrinter" component={FindPrinterScreen} />
         <Stack.Screen name="Handoff" component={HandoffScreen} />
         <Stack.Screen name="Customize" component={CustomizeScreen} />
-        <Stack.Screen name="Discussions" component={ComingSoon} />
+        <Stack.Screen name="Discussions" component={DiscussionsScreen} />
         <Stack.Screen name="OrderDetail" component={ComingSoon} />
         <Stack.Screen name="Upload" component={UploadScreen} />
         <Stack.Screen name="Profile" component={ComingSoon} />
