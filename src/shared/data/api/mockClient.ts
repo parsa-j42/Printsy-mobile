@@ -11,9 +11,10 @@ import { rankOwnersForModel, type RankedOwner } from "../../lib/ranking";
 import type { DiscussionComment } from "../../types/discussion";
 import type { Model } from "../../types/model";
 import type { Order, OrderStatus } from "../../types/order";
+import { money } from "../../types/common";
 import { DISCUSSIONS } from "../discussions";
 import { MODELS } from "../models";
-import { ORDERS } from "../orders";
+import { DEFAULT_HANDOFF, ORDERS } from "../orders";
 import { OWNERS } from "../owners";
 import { REVIEWS } from "../reviews";
 import { CURRENT_USER, getUser } from "../users";
@@ -25,8 +26,9 @@ import type {
   ProfileResult,
 } from "./contracts";
 
-// Session-local mutable copies so created requests, status changes, and comments stick
-// while the app is open.
+// Session-local mutable copies so created requests, status changes, comments, and newly
+// generated or uploaded designs stick while the app is open.
+const models: Model[] = [...MODELS];
 const orders: Order[] = [...ORDERS];
 const discussions: DiscussionComment[] = [...DISCUSSIONS];
 
@@ -46,18 +48,18 @@ function matchesQuery(model: Model, query: string): boolean {
 
 export const mockClient: PrintsyClient = {
   async listModels(params: ListModelsParams = {}) {
-    let result = MODELS;
+    let result = models;
     if (params.category) result = result.filter((m) => m.category === params.category);
     if (params.query) result = result.filter((m) => matchesQuery(m, params.query!));
     return delay(result);
   },
 
   async getModel(id: string) {
-    return delay(MODELS.find((m) => m.id === id) ?? null);
+    return delay(models.find((m) => m.id === id) ?? null);
   },
 
   async nearbyPrinters(modelId: string): Promise<RankedOwner[]> {
-    const model = MODELS.find((m) => m.id === modelId);
+    const model = models.find((m) => m.id === modelId);
     if (!model) return delay([]);
     return delay(rankOwnersForModel(OWNERS, model), 400);
   },
@@ -72,7 +74,7 @@ export const mockClient: PrintsyClient = {
   },
 
   async createRequest(input: CreateRequestInput) {
-    const model = MODELS.find((m) => m.id === input.modelId);
+    const model = models.find((m) => m.id === input.modelId);
     const owner = OWNERS.find((o) => o.id === input.ownerId);
     if (!model || !owner) throw new Error("Unknown model or maker");
 
@@ -96,6 +98,9 @@ export const mockClient: PrintsyClient = {
     if (!order) throw new Error("Unknown order");
     order.status = status;
     order.timeline = buildTimeline(order.createdAt, status);
+    // Once a maker accepts, a public meeting spot is arranged if one is not set yet.
+    const arranged = status !== "requested" && status !== "rejected" && status !== "cancelled";
+    if (arranged && !order.handoff) order.handoff = DEFAULT_HANDOFF;
     return delay(order, 500);
   },
 
@@ -131,7 +136,8 @@ export const mockClient: PrintsyClient = {
 
   async generateDesign(prompt: string): Promise<GeneratedDesign> {
     // Pick a deterministic catalog item as the "generated" result and relabel it from the
-    // prompt, then pause to mimic the model thinking.
+    // prompt, then pause to mimic the model thinking. Stored so the rest of the flow (find
+    // a maker, etc.) works on the new design.
     const base = MODELS[Math.abs(hashString(prompt)) % MODELS.length];
     const model: Model = {
       ...base,
@@ -143,7 +149,33 @@ export const mockClient: PrintsyClient = {
       customizable: true,
       createdAt: new Date().toISOString(),
     };
+    models.unshift(model);
     return delay({ model, prompt }, 2600);
+  },
+
+  async uploadDesign(fileName: string): Promise<Model> {
+    const clean = fileName.replace(/\.[a-z0-9]+$/i, "").replace(/[-_]+/g, " ").trim();
+    const model: Model = {
+      id: `up-${Date.now()}`,
+      title: toTitle(clean || "Your upload"),
+      blurb: "Your uploaded design, ready to print. We sorted out the details for you.",
+      category: "gadgets",
+      imageUrl: null,
+      seed: `upload-${clean.toLowerCase()}`,
+      dimensionsCm: { x: 10, y: 8, z: 6 },
+      sizeAnalogy: "about the size of a coffee mug",
+      printerTypes: ["fdm"],
+      materials: ["pla", "petg"],
+      estimatedPrice: money(16),
+      estimatedTimeHours: 5,
+      creator: { id: CURRENT_USER.id, name: CURRENT_USER.name, seed: CURRENT_USER.seed },
+      stats: { likes: 0, prints: 0, rating: 0, ratingCount: 0 },
+      customizable: true,
+      tags: ["your upload"],
+      createdAt: new Date().toISOString(),
+    };
+    models.unshift(model);
+    return delay(model, 1800);
   },
 };
 

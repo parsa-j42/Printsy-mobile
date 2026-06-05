@@ -1,12 +1,20 @@
 import * as React from "react";
-import { DefaultTheme, NavigationContainer, type Theme } from "@react-navigation/native";
+import {
+  DefaultTheme,
+  type LinkingOptions,
+  NavigationContainer,
+  type Theme,
+} from "@react-navigation/native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
 import { TabBar } from "@/components/printsy/tab-bar";
 import { ComingSoon } from "@/screens/ComingSoon";
 import { ExploreScreen } from "@/screens/ExploreScreen";
+import { FindPrinterScreen } from "@/screens/FindPrinterScreen";
+import { HandoffScreen } from "@/screens/HandoffScreen";
 import { ModelDetailScreen } from "@/screens/ModelDetailScreen";
+import { UploadScreen } from "@/screens/UploadScreen";
 import { palette } from "@/shared/theme/tokens";
 import type { RootStackParamList, TabsParamList } from "./types";
 
@@ -40,18 +48,38 @@ function Tabs() {
   );
 }
 
+// URL mapping. Enables web deep links and keeps the address bar meaningful on web.
+const linking: LinkingOptions<RootStackParamList> = {
+  prefixes: [],
+  config: {
+    screens: {
+      Tabs: {
+        screens: { Explore: "", Create: "create", Orders: "orders", ProfileTab: "profile" },
+      },
+      ModelDetail: "model/:id",
+      FindPrinter: "find-printer/:modelId",
+      Handoff: "handoff/:orderId",
+      Customize: "customize/:id",
+      Discussions: "discussions/:modelId",
+      OrderDetail: "order/:id",
+      Upload: "upload",
+      Profile: "u/:id",
+    },
+  },
+};
+
 export function RootNavigator() {
   return (
-    <NavigationContainer theme={theme}>
+    <NavigationContainer theme={theme} linking={linking}>
       <Stack.Navigator screenOptions={{ headerShown: false, contentStyle: { backgroundColor: palette.cream } }}>
         <Stack.Screen name="Tabs" component={Tabs} />
         <Stack.Screen name="ModelDetail" component={ModelDetailScreen} />
-        <Stack.Screen name="FindPrinter" component={ComingSoon} />
-        <Stack.Screen name="Handoff" component={ComingSoon} />
+        <Stack.Screen name="FindPrinter" component={FindPrinterScreen} />
+        <Stack.Screen name="Handoff" component={HandoffScreen} />
         <Stack.Screen name="Customize" component={ComingSoon} />
         <Stack.Screen name="Discussions" component={ComingSoon} />
         <Stack.Screen name="OrderDetail" component={ComingSoon} />
-        <Stack.Screen name="Upload" component={ComingSoon} />
+        <Stack.Screen name="Upload" component={UploadScreen} />
         <Stack.Screen name="Profile" component={ComingSoon} />
       </Stack.Navigator>
     </NavigationContainer>

@@ -64,6 +64,9 @@ export const ORDERS: Order[] = [
   makeOrder("ord-6", "m-vase", "o-bea", "rejected", "2026-05-28T08:00:00.000Z"),
 ];
 
+// Default meeting spot attached to an order once a maker accepts, if none was set.
+export const DEFAULT_HANDOFF: Handoff = HANDOFFS.library;
+
 export function getOrder(id: string): Order | undefined {
   return ORDERS.find((o) => o.id === id);
 }

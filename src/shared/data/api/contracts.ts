@@ -53,4 +53,7 @@ export interface PrintsyClient {
 
   /** Mocked AI generation. Returns a static design after a short "thinking" delay. */
   generateDesign(prompt: string): Promise<GeneratedDesign>;
+
+  /** Mocked upload. Creates a printable model from a file name so the rest of the flow works. */
+  uploadDesign(fileName: string): Promise<Model>;
 }
