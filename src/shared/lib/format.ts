@@ -3,15 +3,11 @@
  * a consumer app ("Ready in ~2 days") rather than an engineering tool. Pure functions.
  */
 
-export interface Money {
-  /** Minor units, e.g. cents. Avoids floating point money bugs. */
-  amount: number;
-  currency: "USD";
-}
+import { type Money, money } from "../types/common";
 
-export function money(dollars: number): Money {
-  return { amount: Math.round(dollars * 100), currency: "USD" };
-}
+// Re-exported so existing component imports (from this module) keep working while the type
+// itself lives with the rest of the domain primitives.
+export { money, type Money };
 
 // Whole-dollar amounts drop the cents for a cleaner look; partial amounts keep them.
 export function formatMoney(value: Money): string {
