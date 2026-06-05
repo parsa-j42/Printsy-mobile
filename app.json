@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "Printsy",
+    "slug": "printsy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "printsy",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "backgroundColor": "#FFF7F0",
+    "splash": {
+      "backgroundColor": "#FFF7F0",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.printsy.app"
+    },
+    "android": {
+      "package": "com.printsy.app",
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-image",
+      "expo-font"
+    ]
+  }
+}
