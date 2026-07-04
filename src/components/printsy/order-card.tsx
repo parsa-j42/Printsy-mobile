@@ -17,6 +17,7 @@ export function OrderCard({ order }: { order: Order }) {
   return (
     <Pressable
       onPress={() => navigation.navigate("OrderDetail", { id: order.id })}
+      accessibilityLabel={`${order.model.title}, ${statusLabel(order.status)}`}
       className="flex-row items-center gap-3 rounded-lg border border-border bg-card p-3 active:opacity-90"
       style={shadow}
     >

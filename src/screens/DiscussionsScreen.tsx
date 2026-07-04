@@ -9,6 +9,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { Tabs } from "@/components/ui/tabs";
 import { CommentItem } from "@/components/printsy/comment-item";
 import { EmptyState } from "@/components/printsy/empty-state";
+import { cn } from "@/lib/utils";
 import type { RootStackParamList } from "@/navigation/types";
 import { printsy } from "@/shared/data/api/client";
 import { useDiscussion, useModel } from "@/shared/hooks/printsy";
@@ -26,6 +27,14 @@ export function DiscussionsScreen() {
   const [filter, setFilter] = React.useState<Filter>("all");
   const [draft, setDraft] = React.useState("");
   const [sending, setSending] = React.useState(false);
+  const [composerFocused, setComposerFocused] = React.useState(false);
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const onRefresh = React.useCallback(async () => {
+    setRefreshing(true);
+    await reload();
+    setRefreshing(false);
+  }, [reload]);
 
   async function send() {
     if (!draft.trim()) return;
@@ -72,6 +81,8 @@ export function DiscussionsScreen() {
           renderItem={({ item }) => <CommentItem comment={item} />}
           contentContainerStyle={{ paddingBottom: 24 }}
           keyboardDismissMode="on-drag"
+          refreshing={refreshing}
+          onRefresh={onRefresh}
           ListEmptyComponent={
             <EmptyState
               icon="message-circle"
@@ -87,9 +98,14 @@ export function DiscussionsScreen() {
           <TextInput
             value={draft}
             onChangeText={setDraft}
+            onFocus={() => setComposerFocused(true)}
+            onBlur={() => setComposerFocused(false)}
             placeholder="Ask a question or share a print..."
             placeholderTextColor={palette.muted}
-            className="h-12 flex-1 rounded-pill border border-border bg-background px-4 font-sans text-body text-foreground"
+            className={cn(
+              "h-12 flex-1 rounded-pill border bg-background px-4 font-sans text-body text-foreground",
+              composerFocused ? "border-primary" : "border-border",
+            )}
             onSubmitEditing={send}
           />
           <Pressable

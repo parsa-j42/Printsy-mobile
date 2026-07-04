@@ -2,6 +2,7 @@ import * as React from "react";
 import { Pressable, Text, type PressableProps } from "react-native";
 import { cva, type VariantProps } from "class-variance-authority";
 
+import { lightTap } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 
 // Mirrors the web Button variants so both apps share the same vocabulary. The press
@@ -72,6 +73,10 @@ export function Button({
       disabled={disabled}
       className={cn(box({ variant, size }), disabled && "opacity-50", className)}
       {...props}
+      onPressIn={(e) => {
+        if (!variant || variant === "primary") lightTap();
+        (props as any).onPressIn?.(e);
+      }}
     >
       {leftIcon}
       <Text className={cn(label({ variant, size }), textClassName)}>{children}</Text>

@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 import { Badge } from "@/components/ui/badge";
+import { lightTap } from "@/lib/haptics";
 import { formatTimeAgo } from "@/shared/lib/format";
 import { palette } from "@/shared/theme/tokens";
 import type { DiscussionComment } from "@/shared/types";
@@ -12,7 +13,14 @@ import { IllustratedThumb } from "./illustrated-thumb";
 function LikeButton({ count }: { count: number }) {
   const [liked, setLiked] = React.useState(false);
   return (
-    <Pressable onPress={() => setLiked((v) => !v)} className="flex-row items-center gap-1.5" hitSlop={8}>
+    <Pressable
+      onPress={() => {
+        lightTap();
+        setLiked((v) => !v);
+      }}
+      className="flex-row items-center gap-1.5"
+      hitSlop={8}
+    >
       <Ionicons name={liked ? "heart" : "heart-outline"} size={16} color={liked ? palette.coral : palette.muted} />
       <Text className="font-sans-medium text-small text-muted-foreground">{count + (liked ? 1 : 0)}</Text>
     </Pressable>

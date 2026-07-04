@@ -14,8 +14,15 @@ import type { Order } from "@/shared/types";
 type Filter = "active" | "done";
 
 export function OrdersScreen() {
-  const { data: orders, loading } = useOrders();
+  const { data: orders, loading, reload } = useOrders();
   const [filter, setFilter] = React.useState<Filter>("active");
+  const [refreshing, setRefreshing] = React.useState(false);
+
+  const onRefresh = React.useCallback(async () => {
+    setRefreshing(true);
+    await reload();
+    setRefreshing(false);
+  }, [reload]);
 
   const visible = (orders ?? []).filter((o) =>
     filter === "active" ? isActiveOrder(o.status) : !isActiveOrder(o.status),
@@ -52,6 +59,8 @@ export function OrdersScreen() {
               </View>
             )}
             contentContainerStyle={{ paddingBottom: 120 }}
+            refreshing={refreshing}
+            onRefresh={onRefresh}
             ListEmptyComponent={
               <EmptyState
                 icon="package"

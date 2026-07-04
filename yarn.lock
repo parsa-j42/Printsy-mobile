@@ -2985,6 +2985,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-haptics@npm:~56.0.3":
+  version: 56.0.3
+  resolution: "expo-haptics@npm:56.0.3"
+  peerDependencies:
+    expo: "*"
+  checksum: 10c0/f6d37336ad5c75e9906c42e7c73aa7540cb63f5364971f5f133adab16ad50d98ac04ae017a1ddd279bf5d32acc19208755c4918edabce0b9b83bbb38ffffba6d
+  languageName: node
+  linkType: hard
+
 "expo-image@npm:~56.0.9":
   version: 56.0.9
   resolution: "expo-image@npm:56.0.9"
@@ -4935,6 +4944,7 @@ __metadata:
     clsx: "npm:^2.1.1"
     expo: "npm:^56.0.0"
     expo-font: "npm:~56.0.5"
+    expo-haptics: "npm:~56.0.3"
     expo-image: "npm:~56.0.9"
     expo-linear-gradient: "npm:~56.0.4"
     expo-status-bar: "npm:~56.0.4"

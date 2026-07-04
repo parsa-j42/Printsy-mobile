@@ -25,6 +25,7 @@ export function CustomizeScreen() {
   const [scale, setScale] = React.useState(100);
   const [sturdiness, setSturdiness] = React.useState<Sturdiness>("standard");
   const [name, setName] = React.useState("");
+  const [nameFocused, setNameFocused] = React.useState(false);
 
   const previewScale = useSharedValue(1);
   const previewStyle = useAnimatedStyle(() => ({ transform: [{ scale: previewScale.value }] }));
@@ -138,9 +139,14 @@ export function CustomizeScreen() {
           <TextInput
             value={name}
             onChangeText={setName}
+            onFocus={() => setNameFocused(true)}
+            onBlur={() => setNameFocused(false)}
             placeholder="e.g. Ava"
             placeholderTextColor={palette.muted}
-            className="h-12 rounded-md border border-border bg-card px-4 font-sans text-body text-foreground"
+            className={cn(
+              "h-12 rounded-md border bg-card px-4 font-sans text-body text-foreground",
+              nameFocused ? "border-primary" : "border-border",
+            )}
           />
         </View>
 
