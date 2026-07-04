@@ -28,6 +28,7 @@ export function OwnerCard({ ranked, best, selected, onSelect, onRequest }: Owner
   return (
     <Pressable
       onPress={onSelect}
+      accessibilityLabel={`${owner.name}, ${owner.rating} stars`}
       className={cn(
         "gap-3 rounded-lg border bg-card p-4",
         selected ? "border-primary" : "border-border",

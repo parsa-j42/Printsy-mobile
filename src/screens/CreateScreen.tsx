@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
 import { AiGenerating } from "@/components/printsy/ai-generating";
 import { IllustratedThumb } from "@/components/printsy/illustrated-thumb";
+import { cn } from "@/lib/utils";
 import type { RootStackParamList } from "@/navigation/types";
 import { printsy } from "@/shared/data/api/client";
 import { PROMPT_IDEAS } from "@/shared/data/customize";
@@ -22,6 +23,7 @@ export function CreateScreen() {
   const [stage, setStage] = React.useState<Stage>("idle");
   const [prompt, setPrompt] = React.useState("");
   const [model, setModel] = React.useState<Model | null>(null);
+  const [promptFocused, setPromptFocused] = React.useState(false);
 
   async function generate() {
     if (!prompt.trim()) return;
@@ -41,10 +43,17 @@ export function CreateScreen() {
 
         {stage === "idle" && (
           <>
-            <View className="gap-3 rounded-2xl border border-border bg-card p-4">
+            <View
+              className={cn(
+                "gap-3 rounded-2xl border bg-card p-4",
+                promptFocused ? "border-primary" : "border-border",
+              )}
+            >
               <TextInput
                 value={prompt}
                 onChangeText={setPrompt}
+                onFocus={() => setPromptFocused(true)}
+                onBlur={() => setPromptFocused(false)}
                 placeholder="Describe what you want to print. For example, a tiny dragon holding a heart."
                 placeholderTextColor={palette.muted}
                 multiline

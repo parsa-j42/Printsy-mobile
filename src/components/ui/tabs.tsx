@@ -28,6 +28,7 @@ export function Tabs({ items, value, onChange, className }: TabsProps) {
             onPress={() => onChange(item.value)}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
+            accessibilityHint="Double tap to switch tab"
             className={cn(
               "flex-1 items-center justify-center rounded-pill py-2",
               active && "bg-card",

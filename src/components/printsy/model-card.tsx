@@ -7,6 +7,7 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { PriceTag } from "@/components/printsy/price-tag";
 import { RatingStars } from "@/components/printsy/rating-stars";
 import { SmartImage } from "@/components/printsy/smart-image";
+import { lightTap } from "@/lib/haptics";
 import type { RootStackParamList } from "@/navigation/types";
 import { palette } from "@/shared/theme/tokens";
 import type { Model } from "@/shared/types";
@@ -25,11 +26,15 @@ export function ModelCard({ model }: ModelCardProps) {
     <Pressable
       onPress={() => navigation.navigate("ModelDetail", { id: model.id })}
       className="gap-2 active:opacity-90"
+      accessibilityLabel={model.title}
     >
       <View className="aspect-[4/5] overflow-hidden rounded-lg">
         <SmartImage src={model.imageUrl} seed={model.seed} alt={model.title} />
         <Pressable
-          onPress={() => setLiked((v) => !v)}
+          onPress={() => {
+            lightTap();
+            setLiked((v) => !v);
+          }}
           hitSlop={8}
           className="absolute right-2 top-2 size-9 items-center justify-center rounded-pill bg-card/85"
           accessibilityLabel={liked ? "Remove from saved" : "Save"}

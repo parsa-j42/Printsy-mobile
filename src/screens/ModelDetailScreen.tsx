@@ -1,8 +1,13 @@
 import * as React from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import Animated, {
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useSharedValue,
+} from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Button } from "@/components/ui/button";
@@ -47,6 +52,15 @@ export function ModelDetailScreen() {
   const { params } = useRoute<RouteProp<RootStackParamList, "ModelDetail">>();
   const { data: model, loading } = useModel(params.id);
   const { data: discussion } = useDiscussion(params.id);
+  const scrollY = useSharedValue(0);
+
+  const scrollHandler = useAnimatedScrollHandler((event) => {
+    scrollY.value = event.contentOffset.y;
+  });
+
+  const heroStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: scrollY.value * 0.4 }],
+  }));
 
   if (loading || !model) {
     return (
@@ -62,18 +76,26 @@ export function ModelDetailScreen() {
 
   return (
     <View className="flex-1 bg-background">
-      <ScrollView contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
+      <SafeAreaView edges={["top"]} className="absolute left-0 top-0 z-10">
+        <Pressable
+          onPress={() => navigation.goBack()}
+          className="m-4 size-10 items-center justify-center rounded-pill bg-card/90"
+          accessibilityLabel="Go back"
+        >
+          <Feather name="chevron-left" size={24} color={palette.ink} />
+        </Pressable>
+      </SafeAreaView>
+
+      <Animated.ScrollView
+        contentContainerStyle={{ paddingBottom: 40 }}
+        showsVerticalScrollIndicator={false}
+        onScroll={scrollHandler}
+        scrollEventThrottle={16}
+      >
         <View className="aspect-[4/3] w-full overflow-hidden">
-          <SmartImage src={model.imageUrl} seed={model.seed} alt={model.title} />
-          <SafeAreaView edges={["top"]} className="absolute left-0 top-0">
-            <Pressable
-              onPress={() => navigation.goBack()}
-              className="m-4 size-10 items-center justify-center rounded-pill bg-card/90"
-              accessibilityLabel="Go back"
-            >
-              <Feather name="chevron-left" size={24} color={palette.ink} />
-            </Pressable>
-          </SafeAreaView>
+          <Animated.View style={heroStyle}>
+            <SmartImage src={model.imageUrl} seed={model.seed} alt={model.title} />
+          </Animated.View>
         </View>
 
         <View className="gap-5 p-5">
@@ -161,7 +183,7 @@ export function ModelDetailScreen() {
             </Text>
           </Pressable>
         </View>
-      </ScrollView>
+      </Animated.ScrollView>
     </View>
   );
 }

@@ -7,6 +7,7 @@ import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Button } from "@/components/ui/button";
 import { BottomSheet, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { AvatarBlob } from "@/components/printsy/avatar-blob";
+import { successTap } from "@/lib/haptics";
 import type { RootStackParamList } from "@/navigation/types";
 import { printsy } from "@/shared/data/api/client";
 import { formatMoney } from "@/shared/lib/format";
@@ -67,6 +68,7 @@ export function RequestSheet({ open, onClose, model, ranked }: RequestSheetProps
     if (!current) return;
     await printsy.setOrderStatus(current.id, outcome === "accepted" ? "accepted" : "rejected");
     setStep(outcome);
+    if (outcome === "accepted") successTap();
   }
 
   function goToHandoff() {
