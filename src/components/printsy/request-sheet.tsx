@@ -38,10 +38,15 @@ export function RequestSheet({ open, onClose, model, ranked }: RequestSheetProps
       setMessage("");
       setOrder(null);
     }
+  }, [open]);
+
+  // Separate from the effect above so the timer is also cleared when the sheet
+  // unmounts entirely, not just when `open` flips.
+  React.useEffect(() => {
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [open]);
+  }, []);
 
   const owner = ranked?.owner;
 
@@ -55,7 +60,10 @@ export function RequestSheet({ open, onClose, model, ranked }: RequestSheetProps
   }
 
   async function resolve(outcome: "accepted" | "declined", current = order) {
-    if (timer.current) clearTimeout(timer.current);
+    if (timer.current) {
+      clearTimeout(timer.current);
+      timer.current = null;
+    }
     if (!current) return;
     await printsy.setOrderStatus(current.id, outcome === "accepted" ? "accepted" : "rejected");
     setStep(outcome);

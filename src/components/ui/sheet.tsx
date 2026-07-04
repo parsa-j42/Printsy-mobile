@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Dimensions, Modal, Pressable, Text, View, type ViewProps } from "react-native";
+import { Modal, Pressable, Text, useWindowDimensions, View, type ViewProps } from "react-native";
 import Animated, {
   Extrapolation,
   interpolate,
@@ -12,8 +12,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { cn } from "@/lib/utils";
 
-const SCREEN_HEIGHT = Dimensions.get("window").height;
-
 interface BottomSheetProps {
   open: boolean;
   onClose: () => void;
@@ -24,6 +22,7 @@ interface BottomSheetProps {
 // up over a dimmed backdrop and animates back out before unmounting so close feels smooth.
 export function BottomSheet({ open, onClose, children }: BottomSheetProps) {
   const insets = useSafeAreaInsets();
+  const { height: screenHeight } = useWindowDimensions();
   const [mounted, setMounted] = React.useState(open);
   const progress = useSharedValue(0);
 
@@ -42,7 +41,7 @@ export function BottomSheet({ open, onClose, children }: BottomSheetProps) {
   const sheetStyle = useAnimatedStyle(() => ({
     transform: [
       {
-        translateY: interpolate(progress.value, [0, 1], [SCREEN_HEIGHT, 0], Extrapolation.CLAMP),
+        translateY: interpolate(progress.value, [0, 1], [screenHeight, 0], Extrapolation.CLAMP),
       },
     ],
   }));

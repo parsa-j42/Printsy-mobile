@@ -64,7 +64,11 @@ export function CustomizeScreen() {
         </Text>
       </View>
 
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 120, gap: 24 }}>
+      <ScrollView
+        contentContainerStyle={{ padding: 20, paddingBottom: 120, gap: 24 }}
+        keyboardDismissMode="on-drag"
+        keyboardShouldPersistTaps="handled"
+      >
         <View className="aspect-square w-full items-center justify-center overflow-hidden rounded-2xl bg-muted/40">
           <Animated.View
             style={[previewStyle, { width: 176, height: 176, borderRadius: 32, backgroundColor: color.hex }]}

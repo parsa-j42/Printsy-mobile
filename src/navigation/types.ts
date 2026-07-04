@@ -18,5 +18,6 @@ export type RootStackParamList = {
   Discussions: { modelId: string };
   OrderDetail: { id: string };
   Upload: undefined;
-  Profile: { id: string };
+  // Optional because ProfileScreen also renders as the ProfileTab with no params.
+  Profile: { id?: string };
 };

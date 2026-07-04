@@ -71,6 +71,7 @@ export function DiscussionsScreen() {
           keyExtractor={(item: DiscussionComment) => item.id}
           renderItem={({ item }) => <CommentItem comment={item} />}
           contentContainerStyle={{ paddingBottom: 24 }}
+          keyboardDismissMode="on-drag"
           ListEmptyComponent={
             <EmptyState
               icon="message-circle"
@@ -82,7 +83,7 @@ export function DiscussionsScreen() {
       </View>
 
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <View className="mb-24 flex-row items-center gap-2 border-t border-border bg-card px-4 py-3">
+        <View className="flex-row items-center gap-2 border-t border-border bg-card px-4 py-3">
           <TextInput
             value={draft}
             onChangeText={setDraft}

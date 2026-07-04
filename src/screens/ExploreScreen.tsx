@@ -42,10 +42,17 @@ function FeedSkeleton() {
 export function ExploreScreen() {
   const [category, setCategory] = React.useState<ModelCategory | "all">("all");
   const [query, setQuery] = React.useState("");
+  const [debouncedQuery, setDebouncedQuery] = React.useState("");
+  const debounceRef = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  React.useEffect(() => {
+    debounceRef.current = setTimeout(() => setDebouncedQuery(query), 300);
+    return () => clearTimeout(debounceRef.current);
+  }, [query]);
 
   const { data: models, loading } = useModels({
     category: category === "all" ? undefined : category,
-    query: query || undefined,
+    query: debouncedQuery || undefined,
   });
 
   const renderItem = React.useCallback(
@@ -98,6 +105,7 @@ export function ExploreScreen() {
             numColumns={2}
             contentContainerStyle={{ paddingBottom: 120 }}
             showsVerticalScrollIndicator={false}
+            keyboardDismissMode="on-drag"
           />
         ) : (
           <EmptyState

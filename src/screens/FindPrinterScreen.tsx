@@ -51,7 +51,10 @@ export function FindPrinterScreen() {
         </SafeAreaView>
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: 120, paddingHorizontal: 20, paddingTop: 16, gap: 12 }}>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: 120, paddingHorizontal: 20, paddingTop: 16, gap: 12 }}
+        keyboardDismissMode="on-drag"
+      >
         <View className="gap-1">
           <Text className="font-display-bold text-h1 text-foreground">Makers near you</Text>
           <Text className="font-sans text-body text-muted-foreground">

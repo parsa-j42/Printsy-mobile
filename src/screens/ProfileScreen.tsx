@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { Feather } from "@expo/vector-icons";
-import { useNavigation, useRoute } from "@react-navigation/native";
+import { useNavigation, useRoute, type RouteProp } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -28,8 +28,9 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 export function ProfileScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const route = useRoute();
-  const id = (route.params as { id?: string } | undefined)?.id ?? CURRENT_USER.id;
+  // Shared by the Profile stack route ({ id }) and the ProfileTab tab route (no params).
+  const route = useRoute<RouteProp<RootStackParamList, "Profile">>();
+  const id = route.params?.id ?? CURRENT_USER.id;
 
   const { data: profile, loading } = useProfile(id);
   const { data: allModels } = useModels();

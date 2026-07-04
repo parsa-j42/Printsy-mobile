@@ -3,6 +3,7 @@ import { Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import Animated, {
+  cancelAnimation,
   Easing,
   interpolate,
   useAnimatedStyle,
@@ -44,7 +45,11 @@ export function AiGenerating({ messages = DEFAULT_STEPS }: { messages?: string[]
     rock.value = withRepeat(withTiming(1, { duration: 1500 }), -1, true);
     sweep.value = withRepeat(withTiming(1, { duration: 1600, easing: Easing.inOut(Easing.ease) }), -1, false);
     const timer = setInterval(() => setIndex((i) => (i + 1) % messages.length), 1400);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      cancelAnimation(rock);
+      cancelAnimation(sweep);
+    };
   }, [messages.length]);
 
   const rockStyle = useAnimatedStyle(() => ({

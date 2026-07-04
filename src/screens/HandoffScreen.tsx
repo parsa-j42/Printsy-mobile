@@ -57,7 +57,7 @@ export function HandoffScreen() {
         </SafeAreaView>
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingBottom: 120, padding: 20, gap: 20 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 120, padding: 20, gap: 20 }} keyboardDismissMode="on-drag">
         <View className="gap-1">
           <Text className="font-display-bold text-h1 text-foreground">Meet in a public place</Text>
           <Text className="font-sans text-body text-muted-foreground">
