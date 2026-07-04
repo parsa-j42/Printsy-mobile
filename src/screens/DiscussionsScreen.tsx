@@ -22,19 +22,12 @@ export function DiscussionsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { params } = useRoute<RouteProp<RootStackParamList, "Discussions">>();
   const { data: model } = useModel(params.modelId);
-  const { data: comments, reload } = useDiscussion(params.modelId);
+  const { data: comments, loading, reload } = useDiscussion(params.modelId);
 
   const [filter, setFilter] = React.useState<Filter>("all");
   const [draft, setDraft] = React.useState("");
   const [sending, setSending] = React.useState(false);
   const [composerFocused, setComposerFocused] = React.useState(false);
-  const [refreshing, setRefreshing] = React.useState(false);
-
-  const onRefresh = React.useCallback(async () => {
-    setRefreshing(true);
-    await reload();
-    setRefreshing(false);
-  }, [reload]);
 
   async function send() {
     if (!draft.trim()) return;
@@ -81,8 +74,8 @@ export function DiscussionsScreen() {
           renderItem={({ item }) => <CommentItem comment={item} />}
           contentContainerStyle={{ paddingBottom: 24 }}
           keyboardDismissMode="on-drag"
-          refreshing={refreshing}
-          onRefresh={onRefresh}
+          refreshing={loading && !!comments}
+          onRefresh={reload}
           ListEmptyComponent={
             <EmptyState
               icon="message-circle"

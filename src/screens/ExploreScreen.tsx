@@ -69,13 +69,6 @@ export function ExploreScreen() {
   });
 
   const [searchFocused, setSearchFocused] = React.useState(false);
-  const [refreshing, setRefreshing] = React.useState(false);
-
-  const onRefresh = React.useCallback(async () => {
-    setRefreshing(true);
-    await reload();
-    setRefreshing(false);
-  }, [reload]);
 
   const renderItem = ({ item, index }: { item: Model; index: number }) => (
     <AnimatedModelCard model={item} index={index} />
@@ -141,8 +134,8 @@ export function ExploreScreen() {
             contentContainerStyle={{ paddingBottom: 120 }}
             showsVerticalScrollIndicator={false}
             keyboardDismissMode="on-drag"
-            refreshing={refreshing}
-            onRefresh={onRefresh}
+            refreshing={loading && !!models}
+            onRefresh={reload}
           />
         ) : (
           <EmptyState
