@@ -63,7 +63,7 @@ export function ExploreScreen() {
     return () => clearTimeout(debounceRef.current);
   }, [query]);
 
-  const { data: models, loading, reload } = useModels({
+  const { data: models, loading, error, reload } = useModels({
     category: category === "all" ? undefined : category,
     query: debouncedQuery || undefined,
   });
@@ -125,6 +125,12 @@ export function ExploreScreen() {
       <View className="flex-1 px-3">
         {loading && !models ? (
           <FeedSkeleton />
+        ) : error ? (
+          <EmptyState
+            icon="wifi-off"
+            title="Could not load"
+            description="Pull down to try again."
+          />
         ) : models && models.length > 0 ? (
           <FlashList
             data={models}

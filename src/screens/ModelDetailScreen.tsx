@@ -50,7 +50,7 @@ function SpecRow({
 export function ModelDetailScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { params } = useRoute<RouteProp<RootStackParamList, "ModelDetail">>();
-  const { data: model, loading } = useModel(params.id);
+  const { data: model, loading, error } = useModel(params.id);
   const { data: discussion } = useDiscussion(params.id);
   const scrollY = useSharedValue(0);
 
@@ -62,7 +62,7 @@ export function ModelDetailScreen() {
     transform: [{ translateY: scrollY.value * 0.4 }],
   }));
 
-  if (loading || !model) {
+  if (loading || (!model && !error)) {
     return (
       <View className="flex-1 bg-background">
         <Skeleton className="aspect-[4/3] w-full" />
@@ -70,6 +70,16 @@ export function ModelDetailScreen() {
           <Skeleton className="h-7 w-2/3" />
           <Skeleton className="h-24 w-full rounded-lg" />
         </View>
+      </View>
+    );
+  }
+
+  if (error || !model) {
+    return (
+      <View className="flex-1 items-center justify-center gap-3 bg-background p-8">
+        <Feather name="wifi-off" size={32} color={palette.muted} />
+        <Text className="font-display-bold text-h2 text-foreground">Could not load</Text>
+        <Text className="font-sans text-body text-muted-foreground">Check your connection and try again.</Text>
       </View>
     );
   }

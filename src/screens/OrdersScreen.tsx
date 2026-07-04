@@ -14,7 +14,7 @@ import type { Order } from "@/shared/types";
 type Filter = "active" | "done";
 
 export function OrdersScreen() {
-  const { data: orders, loading, reload } = useOrders();
+  const { data: orders, loading, error, reload } = useOrders();
   const [filter, setFilter] = React.useState<Filter>("active");
 
   const visible = (orders ?? []).filter((o) =>
@@ -42,6 +42,12 @@ export function OrdersScreen() {
               <Skeleton key={i} className="h-24 w-full rounded-lg" />
             ))}
           </View>
+        ) : error ? (
+          <EmptyState
+            icon="wifi-off"
+            title="Could not load"
+            description="Pull down to try again."
+          />
         ) : (
           <FlashList
             data={visible}

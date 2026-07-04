@@ -34,12 +34,22 @@ function PriceRow({ label, value, strong }: { label: string; value: string; stro
 export function OrderDetailScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { params } = useRoute<RouteProp<RootStackParamList, "OrderDetail">>();
-  const { data: order, loading } = useOrder(params.id);
+  const { data: order, loading, error } = useOrder(params.id);
 
-  if (loading || !order) {
+  if (loading || (!order && !error)) {
     return (
       <View className="flex-1 bg-background p-5">
         <Skeleton className="h-24 w-full rounded-lg" />
+      </View>
+    );
+  }
+
+  if (error || !order) {
+    return (
+      <View className="flex-1 items-center justify-center gap-3 bg-background p-8">
+        <Feather name="wifi-off" size={32} color={palette.muted} />
+        <Text className="font-display-bold text-h2 text-foreground">Could not load</Text>
+        <Text className="font-sans text-body text-muted-foreground">Check your connection and try again.</Text>
       </View>
     );
   }

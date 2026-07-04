@@ -22,7 +22,7 @@ export function DiscussionsScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { params } = useRoute<RouteProp<RootStackParamList, "Discussions">>();
   const { data: model } = useModel(params.modelId);
-  const { data: comments, loading, reload } = useDiscussion(params.modelId);
+  const { data: comments, loading, error, reload } = useDiscussion(params.modelId);
 
   const [filter, setFilter] = React.useState<Filter>("all");
   const [draft, setDraft] = React.useState("");
@@ -68,22 +68,30 @@ export function DiscussionsScreen() {
       </View>
 
       <View className="flex-1 px-4">
-        <FlashList
-          data={visible}
-          keyExtractor={(item: DiscussionComment) => item.id}
-          renderItem={({ item }) => <CommentItem comment={item} />}
-          contentContainerStyle={{ paddingBottom: 24 }}
-          keyboardDismissMode="on-drag"
-          refreshing={loading && !!comments}
-          onRefresh={reload}
-          ListEmptyComponent={
-            <EmptyState
-              icon="message-circle"
-              title="Start the conversation"
-              description="Ask a question or share a print you made from this design."
-            />
-          }
-        />
+        {error ? (
+          <EmptyState
+            icon="wifi-off"
+            title="Could not load"
+            description="Pull down to try again."
+          />
+        ) : (
+          <FlashList
+            data={visible}
+            keyExtractor={(item: DiscussionComment) => item.id}
+            renderItem={({ item }) => <CommentItem comment={item} />}
+            contentContainerStyle={{ paddingBottom: 24 }}
+            keyboardDismissMode="on-drag"
+            refreshing={loading && !!comments}
+            onRefresh={reload}
+            ListEmptyComponent={
+              <EmptyState
+                icon="message-circle"
+                title="Start the conversation"
+                description="Ask a question or share a print you made from this design."
+              />
+            }
+          />
+        )}
       </View>
 
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
