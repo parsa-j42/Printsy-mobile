@@ -2,7 +2,14 @@ import * as React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Feather, Ionicons } from "@expo/vector-icons";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { selectionTap } from "@/lib/haptics";
@@ -23,6 +30,21 @@ type TabLayout = { x: number; width: number; height: number };
 export function TabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const layouts = React.useRef<Record<number, TabLayout>>({});
+
+  const fabGlow = useSharedValue(8);
+  React.useEffect(() => {
+    fabGlow.value = withRepeat(
+      withSequence(
+        withTiming(14, { duration: 1200 }),
+        withTiming(8, { duration: 1200 }),
+      ),
+      -1,
+    );
+  }, []);
+  const fabGlowStyle = useAnimatedStyle(() => ({
+    shadowRadius: fabGlow.value,
+    shadowOpacity: 0.25 + (fabGlow.value - 8) * 0.025,
+  }));
 
   const indicatorX = useSharedValue(0);
   const indicatorWidth = useSharedValue(0);
@@ -93,12 +115,12 @@ export function TabBar({ state, navigation }: BottomTabBarProps) {
                 className="z-10 items-center"
                 accessibilityLabel="Create"
               >
-                <View
+                <Animated.View
                   className="size-12 items-center justify-center rounded-pill bg-primary active:scale-95"
-                  style={fabShadow}
+                  style={[fabShadow, fabGlowStyle]}
                 >
                   <Ionicons name="sparkles" size={22} color={palette.white} />
-                </View>
+                </Animated.View>
               </Pressable>
             );
           }

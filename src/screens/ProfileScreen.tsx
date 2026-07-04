@@ -32,15 +32,25 @@ export function ProfileScreen() {
   const route = useRoute<RouteProp<RootStackParamList, "Profile">>();
   const id = route.params?.id ?? CURRENT_USER.id;
 
-  const { data: profile, loading } = useProfile(id);
+  const { data: profile, loading, error } = useProfile(id);
   const { data: allModels } = useModels();
   const [tab, setTab] = React.useState("buyer");
 
-  if (loading || !profile) {
+  if (loading || (!profile && !error)) {
     return (
       <SafeAreaView className="flex-1 items-center gap-3 bg-background p-5" edges={["top"]}>
         <Skeleton className="size-24 rounded-pill" />
         <Skeleton className="h-6 w-40" />
+      </SafeAreaView>
+    );
+  }
+
+  if (error || !profile) {
+    return (
+      <SafeAreaView className="flex-1 items-center justify-center gap-3 bg-background p-8" edges={["top"]}>
+        <Feather name="wifi-off" size={32} color={palette.muted} />
+        <Text className="font-display-bold text-h2 text-foreground">Could not load</Text>
+        <Text className="font-sans text-body text-muted-foreground">Check your connection and try again.</Text>
       </SafeAreaView>
     );
   }
